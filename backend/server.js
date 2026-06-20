@@ -78,3 +78,27 @@ app.listen(PORT, () => {
   console.log(`   Frontend URL: ${FRONTEND_URL}`);
   console.log(`   Environment: ${process.env.NODE_ENV || 'development'}\n`);
 });
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({ error: 'Route not found' });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('Unhandled error:', err);
+  res.status(500).json({ error: 'Internal server error', message: err.message });
+});
+
+// ─── Start ────────────────────────────────────────────────────────────────────
+
+app.listen(PORT, () => {
+  console.log(`\n🚀 Server running at http://localhost:${PORT}`);
+  console.log(`   Frontend URL: ${FRONTEND_URL}`);
+  console.log(`   Environment: ${process.env.NODE_ENV || 'development'}\n`);
+});
